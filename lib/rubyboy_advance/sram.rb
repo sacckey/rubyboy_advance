@@ -2,16 +2,18 @@
 
 module RubyboyAdvance
   class Sram
+    attr_reader :data
+
     def initialize
-      @ram = Array.new(0x10000, 0xFF)
+      @data = Array.new(0x10000, 0xFF)
     end
 
     def read(addr)
-      @ram[addr]
+      @data[addr]
     end
 
     def write(addr, value)
-      @ram[addr] = value
+      @data[addr] = value
     end
   end
 end
