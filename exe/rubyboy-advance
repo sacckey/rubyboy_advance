@@ -17,6 +17,9 @@ cartram =
   when /FLASH\w*_V/ then RubyboyAdvance::Flash.new
   else RubyboyAdvance::Sram.new
   end
+save_file = RubyboyAdvance::SaveFile.new(ARGV[1], cartram.data)
+abort "#{save_file.path} is the ROM itself and would be replaced by its save; give the ROM another name" if save_file.rom?
+abort "#{save_file.path} is larger than the save memory of this cartridge" unless save_file.load
 interrupt = RubyboyAdvance::Interrupt.new
 ppu = RubyboyAdvance::Ppu.new(interrupt)
 timer = RubyboyAdvance::Timer.new(interrupt)
@@ -42,5 +45,6 @@ begin
 rescue RuntimeError => e
   abort e.message
 ensure
+  save_file.save
   lcd.close
 end

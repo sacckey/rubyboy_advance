@@ -25,6 +25,13 @@ It also needs a GBA BIOS (16 KB) dumped from your own console. No BIOS is includ
 bundle exec exe/rubyboy-advance path/to/gba_bios.bin spec/roms/hello-red/hello-red.gba
 ```
 
+A game's saves are kept beside the ROM, in a file named like it with the extension `.sav`
+(`game.sav` for `game.gba`). It is written when the emulator is closed, if the game has changed its
+save memory, and holds that memory byte for byte: 64 KB for SRAM and Flash, 128 KB for the larger
+Flash, 8 KB for EEPROM. A shorter file is read into the start of the save memory. With a larger one
+the emulator does not start, so that it is never overwritten. Nor does it start with a ROM that is
+itself that file, as one named `game.sav` is.
+
 ## Benchmark
 
 ```sh

@@ -3,6 +3,8 @@
 module RubyboyAdvance
   # One bit per 16-bit access (NanoBoyAdvance eeprom.cc)
   class Eeprom
+    attr_reader :data
+
     def initialize
       @data = Array.new(0x2000, 0xFF)
       @address_bits = 14
