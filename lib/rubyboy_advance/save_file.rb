@@ -6,9 +6,15 @@ module RubyboyAdvance
     attr_reader :path
 
     def initialize(rom_path, data)
+      @rom_path = rom_path
       @path = "#{rom_path.delete_suffix(File.extname(rom_path))}.sav"
       @data = data
       @saved = data.dup
+    end
+
+    # true when saving would replace the ROM, as with a ROM named game.sav
+    def rom?
+      File.identical?(@rom_path, @path)
     end
 
     # false for a file larger than the save memory, which is of another kind of cartridge

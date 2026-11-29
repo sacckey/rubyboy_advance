@@ -19,6 +19,34 @@ RSpec.describe RubyboyAdvance::SaveFile do
     end
   end
 
+  describe 'rom?' do
+    it 'is true for a ROM named like its own save file' do
+      File.binwrite(path, 'rom')
+
+      expect(described_class.new(path, data).rom?).to be(true)
+    end
+
+    it 'is true when the save file is another name of the ROM' do
+      File.binwrite(rom_path, 'rom')
+      File.link(rom_path, path)
+
+      expect(save_file.rom?).to be(true)
+    end
+
+    it 'is false without a save file' do
+      File.binwrite(rom_path, 'rom')
+
+      expect(save_file.rom?).to be(false)
+    end
+
+    it 'is false beside a save file of its own' do
+      File.binwrite(rom_path, 'rom')
+      File.binwrite(path, 'rom')
+
+      expect(save_file.rom?).to be(false)
+    end
+  end
+
   describe 'save' do
     it 'writes the save memory once the game has changed it, and nothing else' do
       save_file
